@@ -25,14 +25,14 @@ services:
       retries: 10
 
   memcached:
-    image: ${SEAFILE_MEMCACHED_IMAGE:-memcached:1.6.45}
+    image: ${SEAFILE_MEMCACHED_IMAGE:-memcached:1.6.46}
     container_name: seafile-memcached
     entrypoint: memcached -m 256
     networks:
       - seafile-net
 
   seafile:
-    image: docker.io/seafileltd/seafile-mc:14.0.9
+    image: docker.io/seafileltd/seafile-mc:14.0.11
     container_name: seafile
     ports:
       - "0.0.0.0:9999:80"
